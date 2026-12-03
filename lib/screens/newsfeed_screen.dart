@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../widgets/composer.dart';
 import '../widgets/newsfeed_card.dart';
-import '../widgets/stories_row.dart';
 
 
 class Post {
@@ -71,15 +70,12 @@ class _NewsFeedScreenState extends State<NewsFeedScreen>
   Widget build(BuildContext context) {
     super.build(context);
     return ListView.builder(
-      itemCount: _posts.length + 2,
+      itemCount: _posts.length + 1,
       itemBuilder: (context, index) {
         if (index == 0) {
           return const Composer(myName: _myName, avatarAsset: _me);
         }
-        if (index == 1) {
-          return const StoriesRow(myName: _myName, avatarAsset: _me);
-        }
-        final postIndex = index - 2;
+        final postIndex = index - 1;
         final post = _posts[postIndex];
         return NewsFeedCard(
           authorName: post.authorName,
