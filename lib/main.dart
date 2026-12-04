@@ -3,8 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'constants.dart';
 import 'screens/home_screen.dart';
 import 'screens/newsfeed_screen.dart';
-
-// App entry. Project name: cruz_mobprog (see pubspec.yaml).
+import 'screens/notification_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -23,28 +22,28 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           scrollBehavior: const _CleanScrollBehavior(),
-          title: 'Facebook',
+          title: AppStrings.appName,
           theme: ThemeData(
             primaryColor: AppColors.facebookBlue,
             scaffoldBackgroundColor: AppColors.background,
             appBarTheme: const AppBarTheme(
               backgroundColor: AppColors.white,
-              elevation: 1,
+              surfaceTintColor: Colors.transparent,
+              scrolledUnderElevation: 0,
+              elevation: 0,
             ),
           ),
           initialRoute: '/home',
           routes: {
             '/home': (context) => const HomeScreen(),
             '/newsfeed': (context) => const NewsFeedScreen(),
+            '/notifications': (context) => const NotificationScreen(),
           },
         );
       },
     );
   }
 }
-
-/// Disables Android 12+ Material 3's stretching overscroll effect so lists
-/// scroll cleanly without vertically elongating cards at the edges.
 class _CleanScrollBehavior extends MaterialScrollBehavior {
   const _CleanScrollBehavior();
 

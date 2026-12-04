@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import '../widgets/app_logo.dart';
 import 'newsfeed_screen.dart';
+import 'notification_screen.dart';
 
-// The main screen: a "facebook" app bar and a bottom navigation bar
-// (Home, Notifications). Tapping Home shows the newsfeed.
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -14,45 +14,106 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _selectedIndex = 0;
+  int _index = 0;
 
   static const List<Widget> _pages = <Widget>[
     NewsFeedScreen(),
-    Center(child: Text('Notifications')),
+    NotificationScreen(),
   ];
 
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
+  static const List<String> _titles = <String>[
+    AppStrings.appName,
+    'Notifications',
+  ];
+
+  Widget _title() {
+    if (_index == 0) return const AppLogo();
+    return Text(
+      _titles[_index],
+      style: TextStyle(
+        color: AppColors.black,
+        fontSize: 24.sp,
+        fontWeight: FontWeight.w800,
+      ),
+    );
+  }
+
+  BottomNavigationBarItem _item(
+      IconData outlined, IconData filled, String label,
+      {int badge = 0}) {
+    Widget wrap(IconData data) {
+      final icon = Icon(data, size: 26.r);
+      if (badge == 0) return icon;
+      return Badge(
+        label: Text('$badge'),
+        backgroundColor: AppColors.red,
+        child: icon,
+      );
+    }
+
+    return BottomNavigationBarItem(
+      icon: wrap(outlined),
+      activeIcon: wrap(filled),
+      label: label,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'facebook',
-          style: TextStyle(
-            color: AppColors.facebookBlue,
-            fontSize: 28.sp,
-            fontWeight: FontWeight.bold,
-          ),
+        centerTitle: false,
+        titleSpacing: 12.w,
+        title: _title(),
+        actions: [
+          _CircleAction(icon: Icons.search),
+          SizedBox(width: 8.w),
+          _CircleAction(icon: Icons.chat_bubble_outline),
+          SizedBox(width: 12.w),
+        ],
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Container(height: 1, color: AppColors.divider),
         ),
       ),
-      body: IndexedStack(index: _selectedIndex, children: _pages),
+
+      body: IndexedStack(index: _index, children: _pages),
       bottomNavigationBar: BottomNavigationBar(
-        items: const <BottomNavigationBarItem>[
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
-            label: 'Notifications',
-          ),
-        ],
-        currentIndex: _selectedIndex,
+        currentIndex: _index,
+        onTap: (i) => setState(() => _index = i),
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: AppColors.white,
         selectedItemColor: AppColors.facebookBlue,
-        onTap: _onItemTapped,
+        unselectedItemColor: AppColors.grey,
+        selectedFontSize: 12.sp,
+        unselectedFontSize: 12.sp,
+        items: [
+          _item(Icons.home_outlined, Icons.home, 'Home'),
+          _item(Icons.notifications_none, Icons.notifications,
+              'Notifications',
+              badge: 5),
+        ],
       ),
+    );
+  }
+}
+
+// The round grey buttons at the right of the app bar.
+class _CircleAction extends StatelessWidget {
+  const _CircleAction({required this.icon});
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 38.r,
+      height: 38.r,
+      decoration: const BoxDecoration(
+        color: AppColors.lightGrey,
+        shape: BoxShape.circle,
+      ),
+      child: Icon(icon, color: AppColors.black, size: 22.r),
     );
   }
 }
