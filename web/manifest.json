@@ -1,6 +1,6 @@
 {
-    "name": "cruz_mobprog",
-    "short_name": "cruz_mobprog",
+    "name": "movie_night_app",
+    "short_name": "movie_night_app",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
